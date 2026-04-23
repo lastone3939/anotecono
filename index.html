@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アノテコノテ｜ラスワン監修 AIコール×メール営業代行 月30万円</title>
+  <meta name="description" content="AIコール月8,800コール保証。メール営業・SNS営業・フォーム営業まで月30万円で全部入り。ラスワン監修の元15年以上の営業実績を持つチームが現場ベースでトーク設計。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #0056b3;
+      --primary-dark: #003d82;
+      --accent: #ff6b00;
+      --accent-light: #ff8c35;
+      --text: #1a1a1a;
+      --text-sub: #555;
+      --bg: #f7f9fc;
+      --white: #fff;
+      --border: #e0e8f0;
+      --success: #22c55e;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ========== HEADER ========== */
+    header {
+      background: var(--white);
+      border-bottom: 2px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,86,179,0.08);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-main {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+    .header-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--accent-light); }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 50%, #1a7ed4 100%);
+      color: var(--white);
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .hero h1 span {
+      color: #ffd166;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-numbers {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .hero-num {
+      text-align: center;
+    }
+    .hero-num .num {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #ffd166;
+      line-height: 1;
+    }
+    .hero-num .num span {
+      font-size: 1.2rem;
+    }
+    .hero-num .label {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,0.2);
+      align-self: center;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 900;
+      padding: 20px 56px;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(255,107,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(255,107,0,0.5);
+    }
+    .hero-cta::after {
+      content: '▶';
+      margin-left: 10px;
+      font-size: 0.9rem;
+    }
+    .hero-note {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 14px;
+    }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      background: rgba(0,86,179,0.1);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 50px;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    h2.section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 1rem;
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    /* ========== PROBLEM ========== */
+    .problem {
+      background: #fff8f5;
+      border-top: 4px solid #ffb347;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .problem-card {
+      background: var(--white);
+      border: 1px solid #ffd6b0;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .problem-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .problem-card p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    /* ========== SERVICE ========== */
+    .service { background: var(--white); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(0,86,179,0.1);
+      transform: translateY(-4px);
+    }
+    .service-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+    .service-card.main-service {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      border: none;
+    }
+    .service-card.main-service h3 { color: #ffd166; }
+    .service-card.main-service p { color: rgba(255,255,255,0.85); }
+
+    /* ========== WHY ========== */
+    .why { background: var(--bg); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .why-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 20px;
+    }
+    .why-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      opacity: 0.15;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .why-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+    .why-content p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* ========== PRICE ========== */
+    .price {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
+      color: var(--white);
+      text-align: center;
+    }
+    .price .section-label { background: rgba(255,255,255,0.15); color: var(--white); }
+    .price h2.section-title { color: var(--white); }
+    .price .section-desc { color: rgba(255,255,255,0.8); margin-left: auto; margin-right: auto; }
+
+    .price-card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 48px 40px;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .price-amount {
+      font-size: 1rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .price-big {
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-big span {
+      font-size: 1.5rem;
+    }
+    .price-period {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+    .price-includes {
+      text-align: left;
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .price-includes li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .price-includes li:last-child { border-bottom: none; }
+    .price-includes li::before {
+      content: '✓';
+      background: var(--success);
+      color: var(--white);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .price-cta {
+      display: block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 18px;
+      border-radius: 6px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .price-cta:hover { background: var(--accent-light); }
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ========== COMPARISON ========== */
+    .comparison { background: var(--white); }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .compare-table thead th {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .compare-table thead th.highlight {
+      background: var(--accent);
+    }
+    .compare-table tbody tr:nth-child(even) td {
+      background: #f5f8ff;
+    }
+    .compare-table td.highlight {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .compare-table td.bad {
+      color: #ef4444;
+    }
+    .compare-table th:first-child, .compare-table td:first-child {
+      text-align: left;
+    }
+
+    /* ========== FLOW ========== */
+    .flow { background: var(--bg); }
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .flow-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 52px;
+      width: 2px;
+      height: calc(100% - 12px);
+      background: linear-gradient(to bottom, var(--primary), var(--border));
+    }
+    .flow-step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .flow-step-content {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .flow-step-content h3 {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .flow-step-content p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* ========== FAQ ========== */
+    .faq { background: var(--white); }
+    .faq-list { max-width: 800px; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+    }
+    .faq-q::after {
+      content: '＋';
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    .faq-a {
+      padding: 0 24px 20px;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* ========== CTA SECTION ========== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--accent) 0%, #ff8c35 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 24px;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 36px;
+    }
+    .cta-btn-white {
+      display: inline-block;
+      background: var(--white);
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 20px 56px;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .cta-btn-white:hover { transform: translateY(-2px); }
+    .cta-btn-white::after { content: ' ▶'; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); }
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .hero-divider { display: none; }
+      .hero-numbers { gap: 24px; }
+      .header-inner { flex-wrap: wrap; }
+      .compare-table { font-size: 0.8rem; }
+      .compare-table th, .compare-table td { padding: 10px 12px; }
+      .price-card { padding: 32px 24px; }
+      .price-big { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-main">アノテコノテ</span>
+      <span class="logo-sub">ラスワン監修の営業代行サービス</span>
+    </div>
+    <a href="#contact" class="header-cta">今すぐ無料相談する</a>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🏆 日本で一番コスパいい営業代行</div>
+    <h1>結果が出ない営業代行に<br><span>もう払わなくていい。</span></h1>
+    <p class="hero-sub">ラスワン監修の元15年以上の営業実績を持つチームが<br>
+    現場ベースでトーク設計。AIの実行力と分析力を乗せる。</p>
+
+    <div class="hero-numbers">
+      <div class="hero-num">
+        <div class="num">8,800<span>コール</span></div>
+        <div class="label">月間AIコール保証</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-num">
+        <div class="num">3<span>人分</span></div>
+        <div class="label">人換算での接触量</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-num">
+        <div class="num">30<span>万円</span></div>
+        <div class="label">全部入り月額</div>
+      </div>
+    </div>
+
+    <a href="#contact" class="hero-cta">今すぐ無料相談する</a>
+    <p class="hero-note">※完全無料・相談後のしつこい営業はありません</p>
+  </div>
+</section>
+
+<!-- ========== PROBLEM ========== -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label">PROBLEM</div>
+    <h2 class="section-title">こんな「営業代行あるある」に<br>悩んでいませんか？</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>📞 アポが取れない</h3>
+        <p>月100コールで2〜3件のアポが相場。数が少なすぎて費用対効果が出ない。</p>
+      </div>
+      <div class="problem-card">
+        <h3>💰 費用だけかかる</h3>
+        <p>月50万〜100万円払っても成果ゼロ。「頑張っています」の報告だけが来る。</p>
+      </div>
+      <div class="problem-card">
+        <h3>🗣️ トーク品質が低い</h3>
+        <p>現場を知らないスクリプトで電話するから相手にされない。ブランドを傷つける。</p>
+      </div>
+      <div class="problem-card">
+        <h3>📊 改善されない</h3>
+        <p>KPIの報告はあるが、何が悪くてどう改善するかの提案がない。</p>
+      </div>
+      <div class="problem-card">
+        <h3>📬 メール・フォームが雑</h3>
+        <p>コピペ感丸出しの文章で送り続けるだけ。開封もされず迷惑メール認定される。</p>
+      </div>
+      <div class="problem-card">
+        <h3>🔗 施策がバラバラ</h3>
+        <p>コール・メール・SNS・フォームを別々の会社に頼んで管理コストが膨大になる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICE ========== -->
+<section class="service">
+  <div class="container">
+    <div class="section-label">SOLUTION</div>
+    <h2 class="section-title">月30万円で、営業の手数を<br>一気に増やす</h2>
+    <p class="section-desc">AIコールを主軸に、メール・SNS・フォームまで一気通貫で動かします。全部入りだから管理コストゼロ。</p>
+
+    <div class="service-grid">
+      <div class="service-card main-service">
+        <span class="icon">📞</span>
+        <h3>AIコール<br>月8,800コール保証</h3>
+        <p>人換算で約3人分の接触量。現場で磨き込んだトークスクリプトをAIに搭載し、圧倒的なアプローチ数を実現。</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">📧</span>
+        <h3>メール営業</h3>
+        <p>開封率・返信率を最大化するパーソナライズメールを自動配信。ターゲットに刺さる文章設計。</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">📱</span>
+        <h3>SNS営業</h3>
+        <p>X・Instagram・LinkedInなどSNSを活用したアプローチで、ターゲット層へのリーチを拡大。</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">📋</span>
+        <h3>問い合わせフォーム営業</h3>
+        <p>企業サイトの問い合わせフォームへの自動送信。コールが繋がらない相手にもアプローチ。</p>
+      </div>
+      <div class="service-card">
+        <span class="icon">🤝</span>
+        <h3>ラスワンによる<br>アライアンス提案</h3>
+        <p>ラスワン代表・清水望のネットワークを活用したパートナーシップ・業務提携の提案も対応。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY ========== -->
+<section class="why">
+  <div class="container">
+    <div class="section-label">WHY</div>
+    <h2 class="section-title">なぜアノテコノテは<br>結果が出るのか</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-content">
+          <h3>現場15年以上の実績者が設計</h3>
+          <p>ラスワン（東証グロース上場 ラストワンマイル創業社長）監修のもと、実際の営業現場で検証されたトークツリーとKPIロジックを使用。机上の空論ではない、結果を出す設計。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-content">
+          <h3>AIで接触数を人の2倍以上に</h3>
+          <p>人間では限界があるアプローチ数をAIで突破。月8,800コールは人3人分相当。疲れない・ブレない・学習するAIが継続的に改善しながら動き続けます。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-content">
+          <h3>全施策を一気通貫で管理</h3>
+          <p>コール・メール・SNS・フォームを1社で完結。担当者1人に相談すれば全施策が動くため、管理コストと連携ミスがゼロになります。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-content">
+          <h3>データドリブンで継続改善</h3>
+          <p>毎週のKPIレポートと改善提案。「何が効いているか」「どこを直すか」を数字で可視化し、PDCAを高速で回します。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-content">
+          <h3>月30万円で全部入り</h3>
+          <p>通常の営業代行は1施策50〜100万円。アノテコノテはコール・メール・SNS・フォームすべて込みで月30万円。業界最高コスパを実現しています。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div class="why-content">
+          <h3>最短1〜2日で配信スタート</h3>
+          <p>契約後のセットアップが速い。ターゲットリストと商材情報を共有いただければ最短翌日から営業活動を開始できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMPARISON ========== -->
+<section class="comparison">
+  <div class="container">
+    <div class="section-label">COMPARISON</div>
+    <h2 class="section-title">他社との比較</h2>
+    <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th class="highlight">アノテコノテ</th>
+            <th>一般的な営業代行</th>
+            <th>自社採用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>月額コスト</td>
+            <td class="highlight">30万円（全部入り）</td>
+            <td class="bad">50〜150万円</td>
+            <td class="bad">人件費80〜120万円+</td>
+          </tr>
+          <tr>
+            <td>月間コール数</td>
+            <td class="highlight">8,800コール保証</td>
+            <td class="bad">200〜500件程度</td>
+            <td class="bad">300〜500件/人</td>
+          </tr>
+          <tr>
+            <td>メール営業</td>
+            <td class="highlight">✓ 込み</td>
+            <td class="bad">別途費用</td>
+            <td class="bad">工数要</td>
+          </tr>
+          <tr>
+            <td>SNS営業</td>
+            <td class="highlight">✓ 込み</td>
+            <td class="bad">別途費用</td>
+            <td class="bad">工数要</td>
+          </tr>
+          <tr>
+            <td>フォーム営業</td>
+            <td class="highlight">✓ 込み</td>
+            <td class="bad">別途費用</td>
+            <td class="bad">工数要</td>
+          </tr>
+          <tr>
+            <td>トーク設計</td>
+            <td class="highlight">15年現場実績ベース</td>
+            <td>独自マニュアル</td>
+            <td>要育成</td>
+          </tr>
+          <tr>
+            <td>KPI改善提案</td>
+            <td class="highlight">毎週レポート＋提案</td>
+            <td>月次報告のみ</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>開始スピード</td>
+            <td class="highlight">最短翌日〜</td>
+            <td>1〜2ヶ月</td>
+            <td>3〜6ヶ月</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICE ========== -->
+<section class="price" id="price">
+  <div class="container">
+    <div class="section-label">PRICE</div>
+    <h2 class="section-title">シンプルな料金体系</h2>
+    <p class="section-desc">初期費用なし。月30万円で全施策が動きます。</p>
+
+    <div class="price-card">
+      <div class="price-amount">月額</div>
+      <div class="price-big">30<span>万円</span></div>
+      <div class="price-period">（税別）/ すべて込み</div>
+      <ul class="price-includes">
+        <li>AIコール 月8,800コール保証</li>
+        <li>メール営業（件数無制限）</li>
+        <li>SNS営業</li>
+        <li>問い合わせフォーム営業</li>
+        <li>ラスワンによるアライアンス提案</li>
+        <li>毎週KPIレポート＋改善提案</li>
+        <li>専任担当者によるサポート</li>
+        <li>トークスクリプト設計・最適化</li>
+      </ul>
+      <a href="#contact" class="price-cta">今すぐ無料相談する</a>
+      <p class="price-note">※初期費用なし　※最低契約期間3ヶ月　※ターゲットリストは別途ご用意ください</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLOW ========== -->
+<section class="flow">
+  <div class="container">
+    <div class="section-label">FLOW</div>
+    <h2 class="section-title">ご依頼の流れ</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-num">1</div>
+        <div class="flow-step-content">
+          <h3>無料相談（30分）</h3>
+          <p>貴社の課題・ターゲット・商材をヒアリングします。オンラインで完結。相談後のしつこい営業はありません。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">2</div>
+        <div class="flow-step-content">
+          <h3>戦略設計・ご提案</h3>
+          <p>ヒアリング内容をもとに、最適な営業施策・トークスクリプト・KPI目標をご提案します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">3</div>
+        <div class="flow-step-content">
+          <h3>契約・セットアップ</h3>
+          <p>ご契約後、ターゲットリストと商材情報をご共有いただきます。最短1〜2営業日でセットアップ完了。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">4</div>
+        <div class="flow-step-content">
+          <h3>営業活動スタート</h3>
+          <p>AIコール・メール・SNS・フォームが一斉稼働。毎週KPIレポートとともに改善提案をお届けします。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">5</div>
+        <div class="flow-step-content">
+          <h3>PDCA・成果拡大</h3>
+          <p>データを見ながらトーク・ターゲット・施策を継続改善。成果が出始めたら量を増やして収益拡大へ。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">ターゲットリストは自社で用意する必要がありますか？</div>
+        <div class="faq-a">はい、基本的にはご用意いただいております。ただし別途リスト購入のご支援も可能です。お気軽にご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">契約期間の縛りはありますか？</div>
+        <div class="faq-a">最低契約期間は3ヶ月となっております。営業活動は結果が出るまでに一定の期間が必要なため、最低3ヶ月でのPDCAを推奨しております。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">どんな業種・商材でも対応できますか？</div>
+        <div class="faq-a">BtoB商材全般に対応しています。SaaS・不動産・HR・金融・製造業など幅広い実績があります。まずはご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">AIコールとは具体的にどのようなものですか？</div>
+        <div class="faq-a">AIが自動で架電し、現場実績ベースのトークスクリプトで対話します。アポ取得基準に達した場合は担当者にバトンタッチするハイブリッド型です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">個人情報・法令への対応は？</div>
+        <div class="faq-a">特定商取引法・特定電子メール法等の法令に準拠した運用を行っております。オプトアウト対応も完備しています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">効果が出るまでどのくらいかかりますか？</div>
+        <div class="faq-a">商材・業界にもよりますが、アポ獲得は開始1〜2週間以内に出始めるケースが多いです。成約まで含めると平均1〜2ヶ月を目安にしていただいております。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>まずは無料相談から。<br>月30万円で営業の手数を一気に増やす。</h2>
+    <p>相談は30分・完全無料。お気軽にご連絡ください。</p>
+    <a href="https://timerex.net/s/bestgrp0604_bb61/dae72215/" target="_blank" class="cta-btn-white">今すぐ無料相談する</a>
+    <p style="margin-top:20px; font-size:0.85rem; opacity:0.8;">平日10:00〜18:00 受付　※相談後のしつこい営業はしません</p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p><strong>アノテコノテ</strong>｜ラスワン監修の営業代行サービス</p>
+  <p style="margin-top:8px;">運営: 株式会社ZETTAI　|　<a href="mailto:nozomu.shimizu@zettai.co.jp">お問い合わせ</a></p>
+  <p style="margin-top:8px;">© 2026 ZETTAI Inc. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
