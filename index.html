@@ -3,759 +3,992 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アノテコノテ｜ラスワン監修 AIコール×メール営業代行 月30万円</title>
-  <meta name="description" content="AIコール月8,800コール保証。メール営業・SNS営業・フォーム営業まで月30万円で全部入り。ラスワン監修の元15年以上の営業実績を持つチームが現場ベースでトーク設計。">
+  <title>アノテコノテ｜ラスワン監修 AIコール×営業代行 月30万円</title>
+  <meta name="description" content="AIコール月8,800コール保証。メール・SNS・フォーム営業まで月30万円で全部入り。ラスワン監修、15年以上の営業実績チームによる現場設計。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+    /* ── DESIGN.md tokens ── */
     :root {
-      --primary: #0056b3;
-      --primary-dark: #003d82;
-      --accent: #ff6b00;
-      --accent-light: #ff8c35;
-      --text: #1a1a1a;
-      --text-sub: #555;
-      --bg: #f7f9fc;
-      --white: #fff;
-      --border: #e0e8f0;
-      --success: #22c55e;
+      --c-primary:   #1A1A2E;
+      --c-secondary: #16213E;
+      --c-accent:    #0F3460;
+      --c-highlight: #E94560;
+      --c-neutral:   #F5F5F5;
+      --c-text:      #333333;
+      --c-white:     #ffffff;
+      --c-gold:      #F5A623;
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 16px;
+      --sp-xs: 4px;
+      --sp-sm: 8px;
+      --sp-md: 16px;
+      --sp-lg: 24px;
+      --sp-xl: 40px;
     }
 
     body {
       font-family: 'Noto Sans JP', sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
+      font-size: 1rem;
+      color: var(--c-text);
+      background: #fff;
+      line-height: 1.6;
     }
 
     a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
 
-    /* ========== HEADER ========== */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ════════════════════════════════
+       楽天風 帯ヘッダー
+    ════════════════════════════════ */
+    .top-bar {
+      background: var(--c-primary);
+      color: rgba(255,255,255,.7);
+      font-size: .8rem;
+      text-align: center;
+      padding: 6px 0;
+      letter-spacing: .08em;
+    }
+
     header {
-      background: var(--white);
-      border-bottom: 2px solid var(--primary);
+      background: var(--c-white);
+      border-bottom: 3px solid var(--c-highlight);
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 12px rgba(0,86,179,0.08);
+      z-index: 200;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
     }
     .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 12px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
       gap: 16px;
     }
-    .logo {
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    /* SVG ロゴマーク */
+    .logo-svg { width: 44px; height: 44px; flex-shrink: 0; }
+    .logo-text { line-height: 1.2; }
+    .logo-name { font-size: 1.4rem; font-weight: 900; color: var(--c-primary); letter-spacing: -.02em; }
+    .logo-sub  { font-size: .7rem; color: #888; font-weight: 500; }
+
+    .header-tel {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      font-size: .8rem;
+      color: var(--c-text);
     }
-    .logo-main {
-      font-size: 1.5rem;
+    .header-tel strong { font-size: 1.2rem; font-weight: 900; color: var(--c-primary); letter-spacing: .05em; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--c-highlight);
+      color: #fff;
       font-weight: 900;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-    .logo-sub {
-      font-size: 0.7rem;
-      color: var(--text-sub);
-      font-weight: 500;
-    }
-    .header-cta {
-      background: var(--accent);
-      color: var(--white);
-      padding: 12px 28px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: background 0.2s;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: var(--r-md);
+      transition: opacity .2s, transform .15s;
       white-space: nowrap;
     }
-    .header-cta:hover { background: var(--accent-light); }
+    .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
 
-    /* ========== HERO ========== */
+    /* ════════════════════════════════
+       楽天風 ヒーロー — 赤帯 + 白ブロック
+    ════════════════════════════════ */
     .hero {
-      background: linear-gradient(135deg, #003d82 0%, #0056b3 50%, #1a7ed4 100%);
-      color: var(--white);
-      padding: 80px 24px 60px;
-      text-align: center;
-      position: relative;
+      background: var(--c-primary);
+      padding: 0;
       overflow: hidden;
     }
-    .hero::before {
+
+    /* 吹き出し帯 */
+    .hero-appeal {
+      background: var(--c-highlight);
+      padding: 10px 20px;
+      text-align: center;
+    }
+    .hero-appeal p {
+      color: #fff;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .06em;
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 0;
+      align-items: stretch;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .hero-left { padding: 40px 32px 0 0; }
+
+    /* 吹き出し */
+    .speech-bubble {
+      background: #fff;
+      color: var(--c-primary);
+      border-radius: var(--r-lg);
+      padding: 16px 22px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.5;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+      max-width: 460px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+    .speech-bubble::after {
       content: '';
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 60%);
+      bottom: -14px;
+      left: 32px;
+      border: 8px solid transparent;
+      border-top-color: #fff;
+      border-bottom: none;
     }
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--white);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 20px;
-      border-radius: 50px;
-      margin-bottom: 24px;
-      letter-spacing: 0.05em;
-    }
-    .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+
+    .hero-title {
+      color: #fff;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
       font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 20px;
-      position: relative;
-    }
-    .hero h1 span {
-      color: #ffd166;
-    }
-    .hero-sub {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      margin-bottom: 40px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-numbers {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-      position: relative;
-    }
-    .hero-num {
-      text-align: center;
-    }
-    .hero-num .num {
-      font-size: 3rem;
-      font-weight: 900;
-      color: #ffd166;
-      line-height: 1;
-    }
-    .hero-num .num span {
-      font-size: 1.2rem;
-    }
-    .hero-num .label {
-      font-size: 0.85rem;
-      opacity: 0.85;
-      margin-top: 4px;
-    }
-    .hero-divider {
-      width: 1px;
-      height: 60px;
-      background: rgba(255,255,255,0.2);
-      align-self: center;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--white);
-      font-size: 1.2rem;
-      font-weight: 900;
-      padding: 20px 56px;
-      border-radius: 6px;
-      box-shadow: 0 6px 24px rgba(255,107,0,0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-    }
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(255,107,0,0.5);
-    }
-    .hero-cta::after {
-      content: '▶';
-      margin-left: 10px;
-      font-size: 0.9rem;
-    }
-    .hero-note {
-      font-size: 0.8rem;
-      opacity: 0.7;
-      margin-top: 14px;
-    }
-
-    /* ========== SECTIONS ========== */
-    section { padding: 80px 24px; }
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    .section-label {
-      display: inline-block;
-      background: rgba(0,86,179,0.1);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 16px;
-      border-radius: 50px;
-      letter-spacing: 0.1em;
-      margin-bottom: 16px;
-    }
-    h2.section-title {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      font-weight: 900;
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
-    .section-desc {
-      color: var(--text-sub);
-      font-size: 1rem;
-      max-width: 640px;
-      margin-bottom: 48px;
-    }
-
-    /* ========== PROBLEM ========== */
-    .problem {
-      background: #fff8f5;
-      border-top: 4px solid #ffb347;
-    }
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .problem-card {
-      background: var(--white);
-      border: 1px solid #ffd6b0;
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 24px;
-    }
-    .problem-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--accent);
-    }
-    .problem-card p {
-      color: var(--text-sub);
-      font-size: 0.95rem;
-    }
-
-    /* ========== SERVICE ========== */
-    .service { background: var(--white); }
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-    }
-    .service-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px 24px;
-      text-align: center;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .service-card:hover {
-      box-shadow: 0 8px 32px rgba(0,86,179,0.1);
-      transform: translateY(-4px);
-    }
-    .service-card .icon {
-      font-size: 2.5rem;
-      margin-bottom: 16px;
-      display: block;
-    }
-    .service-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
+      line-height: 1.3;
       margin-bottom: 12px;
     }
-    .service-card p {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      line-height: 1.6;
+    .hero-title em {
+      font-style: normal;
+      color: var(--c-gold);
     }
-    .service-card.main-service {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: var(--white);
-      border: none;
-    }
-    .service-card.main-service h3 { color: #ffd166; }
-    .service-card.main-service p { color: rgba(255,255,255,0.85); }
-
-    /* ========== WHY ========== */
-    .why { background: var(--bg); }
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 32px;
-    }
-    .why-card {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 32px;
-      border: 1px solid var(--border);
-      display: flex;
-      gap: 20px;
-    }
-    .why-num {
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: var(--primary);
-      opacity: 0.15;
+    .hero-title .num {
+      font-size: 3.6rem;
       line-height: 1;
-      flex-shrink: 0;
-    }
-    .why-content h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--primary-dark);
-    }
-    .why-content p {
-      font-size: 0.9rem;
-      color: var(--text-sub);
+      display: inline-block;
     }
 
-    /* ========== PRICE ========== */
-    .price {
-      background: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
-      color: var(--white);
-      text-align: center;
+    .hero-desc {
+      color: rgba(255,255,255,.82);
+      font-size: .95rem;
+      margin-bottom: 32px;
+      line-height: 1.7;
+      max-width: 480px;
     }
-    .price .section-label { background: rgba(255,255,255,0.15); color: var(--white); }
-    .price h2.section-title { color: var(--white); }
-    .price .section-desc { color: rgba(255,255,255,0.8); margin-left: auto; margin-right: auto; }
 
-    .price-card {
-      background: var(--white);
-      color: var(--text);
-      border-radius: 16px;
-      padding: 48px 40px;
-      max-width: 640px;
-      margin: 0 auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    }
-    .price-amount {
-      font-size: 1rem;
-      color: var(--text-sub);
-      margin-bottom: 8px;
-    }
-    .price-big {
-      font-size: 4rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .price-big span {
-      font-size: 1.5rem;
-    }
-    .price-period {
-      color: var(--text-sub);
-      font-size: 0.9rem;
-      margin-bottom: 32px;
-    }
-    .price-includes {
-      text-align: left;
-      list-style: none;
-      margin-bottom: 32px;
-    }
-    .price-includes li {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.95rem;
-    }
-    .price-includes li:last-child { border-bottom: none; }
-    .price-includes li::before {
-      content: '✓';
-      background: var(--success);
-      color: var(--white);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .price-cta {
-      display: block;
-      background: var(--accent);
-      color: var(--white);
+    .hero-cta-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .btn-hero {
+      background: var(--c-gold);
+      color: var(--c-primary);
       font-size: 1.15rem;
       font-weight: 900;
-      padding: 18px;
-      border-radius: 6px;
-      text-align: center;
-      transition: background 0.2s;
+      padding: 18px 44px;
+      border-radius: var(--r-md);
+      box-shadow: 0 6px 20px rgba(245,166,35,.45);
+      transition: transform .15s, box-shadow .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .price-cta:hover { background: var(--accent-light); }
-    .price-note {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      text-align: center;
-      margin-top: 16px;
-    }
+    .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245,166,35,.55); }
+    .hero-note { color: rgba(255,255,255,.6); font-size: .78rem; }
 
-    /* ========== COMPARISON ========== */
-    .comparison { background: var(--white); }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-    .compare-table th, .compare-table td {
-      padding: 16px 20px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .compare-table thead th {
-      background: var(--primary);
-      color: var(--white);
-      font-weight: 700;
-    }
-    .compare-table thead th.highlight {
-      background: var(--accent);
-    }
-    .compare-table tbody tr:nth-child(even) td {
-      background: #f5f8ff;
-    }
-    .compare-table td.highlight {
-      color: var(--success);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-    .compare-table td.bad {
-      color: #ef4444;
-    }
-    .compare-table th:first-child, .compare-table td:first-child {
-      text-align: left;
-    }
-
-    /* ========== FLOW ========== */
-    .flow { background: var(--bg); }
-    .flow-steps {
+    /* 右側 — チェックリスト */
+    .hero-right {
+      background: rgba(255,255,255,.06);
+      border-left: 1px solid rgba(255,255,255,.12);
+      padding: 36px 28px;
       display: flex;
       flex-direction: column;
       gap: 0;
-      max-width: 720px;
+    }
+    .hero-right h3 {
+      color: var(--c-gold);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .hero-list li {
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-list li .chk {
+      width: 22px; height: 22px;
+      background: var(--c-highlight);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* バッジ */
+    .badge-crown {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #F5A623 0%, #e8900e 100%);
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .badge-crown .bc-top { font-size: .75rem; font-weight: 700; color: var(--c-primary); letter-spacing: .05em; }
+    .badge-crown .bc-main { font-size: 1.05rem; font-weight: 900; color: var(--c-primary); line-height: 1.3; margin: 4px 0; }
+    .badge-crown .stars { display: flex; justify-content: center; gap: 3px; }
+
+    /* ════════════════════════════════
+       楽天風 数字帯
+    ════════════════════════════════ */
+    .numbers-bar {
+      background: var(--c-highlight);
+      padding: 0;
+    }
+    .numbers-inner {
+      display: flex;
+      max-width: 1100px;
       margin: 0 auto;
     }
-    .flow-step {
+    .num-block {
+      flex: 1;
+      padding: 24px 16px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.25);
       display: flex;
-      gap: 24px;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .num-block:last-child { border-right: none; }
+    .num-block .nb-icon { opacity: .9; }
+    .num-block .nb-val  { font-size: 2.4rem; font-weight: 900; color: #fff; line-height: 1; }
+    .num-block .nb-val span { font-size: 1rem; }
+    .num-block .nb-label { font-size: .8rem; color: rgba(255,255,255,.85); font-weight: 500; }
+
+    /* ════════════════════════════════
+       セクション共通
+    ════════════════════════════════ */
+    .section { padding: 72px 20px; }
+    .section-alt { background: var(--c-neutral); }
+
+    /* 楽天風 セクションタイトル帯 */
+    .sec-head {
+      border-left: 6px solid var(--c-highlight);
+      padding-left: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--c-highlight);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 900;
+      color: var(--c-primary);
+      line-height: 1.4;
+    }
+    .sec-desc { color: #666; font-size: .95rem; margin-top: 10px; line-height: 1.7; }
+
+    /* ════════════════════════════════
+       問題 — 楽天風 囲みカード
+    ════════════════════════════════ */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .prob-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: 4px solid var(--c-highlight);
+      border-radius: var(--r-md);
+      padding: 24px 20px;
+    }
+    .prob-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .prob-card-head h3 { font-size: 1rem; font-weight: 700; color: var(--c-primary); }
+    .prob-card p { font-size: .9rem; color: #555; line-height: 1.65; }
+
+    /* ════════════════════════════════
+       サービス — 白カード横並び
+    ════════════════════════════════ */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .svc-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: var(--r-lg);
+      padding: 28px 20px;
+      text-align: center;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .svc-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.1); transform: translateY(-4px); }
+    .svc-card.featured {
+      background: var(--c-primary);
+      color: #fff;
+      border-color: var(--c-primary);
+    }
+    .svc-card .svc-icon { margin: 0 auto 14px; }
+    .svc-card h3 { font-size: .95rem; font-weight: 700; color: var(--c-primary); margin-bottom: 8px; line-height: 1.4; }
+    .svc-card.featured h3 { color: var(--c-gold); }
+    .svc-card p { font-size: .85rem; color: #666; line-height: 1.6; }
+    .svc-card.featured p { color: rgba(255,255,255,.8); }
+
+    /* ════════════════════════════════
+       強み — 番号付きカード
+    ════════════════════════════════ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: var(--r-lg);
+      padding: 28px 24px;
+      display: flex;
+      gap: 18px;
       align-items: flex-start;
+    }
+    .why-num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--c-highlight);
+      opacity: .2;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -4px;
+    }
+    .why-card h3 { font-size: 1rem; font-weight: 700; color: var(--c-primary); margin-bottom: 8px; }
+    .why-card p  { font-size: .88rem; color: #555; line-height: 1.65; }
+
+    /* ════════════════════════════════
+       比較表 — 楽天風
+    ════════════════════════════════ */
+    .compare-wrap { overflow-x: auto; }
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    table.compare th, table.compare td {
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.compare thead th {
+      background: var(--c-primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    table.compare thead th.hl { background: var(--c-highlight); }
+    table.compare tbody tr:nth-child(even) td { background: #fafafa; }
+    table.compare td.good { color: #16a34a; font-weight: 700; }
+    table.compare td.bad  { color: #dc2626; }
+    table.compare td:first-child { text-align: left; font-weight: 500; }
+
+    /* ════════════════════════════════
+       価格 — 楽天風 強調ボックス
+    ════════════════════════════════ */
+    .price-section {
+      background: var(--c-primary);
+      padding: 72px 20px;
+    }
+    .price-section .sec-head { border-left-color: var(--c-gold); }
+    .price-section .sec-label { color: var(--c-gold); }
+    .price-section .sec-title { color: #fff; }
+    .price-section .sec-desc  { color: rgba(255,255,255,.75); }
+
+    .price-card {
+      background: #fff;
+      border-radius: var(--r-lg);
+      padding: 48px 40px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 24px 64px rgba(0,0,0,.22);
+    }
+    .price-card-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .price-card-head .p-label { font-size: .85rem; color: #888; }
+    .price-big  { font-size: 4rem; font-weight: 900; color: var(--c-highlight); line-height: 1; }
+    .price-big span { font-size: 1.4rem; }
+    .price-period { color: #888; font-size: .88rem; margin-bottom: 28px; }
+
+    .price-list { list-style: none; margin-bottom: 32px; }
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eee;
+      font-size: .95rem;
+    }
+    .price-list li:last-child { border-bottom: none; }
+
+    .price-list li .p-check {
+      width: 22px; height: 22px;
+      background: #16a34a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-price {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--c-highlight);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 18px;
+      border-radius: var(--r-md);
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-price:hover { opacity: .88; transform: translateY(-1px); }
+    .price-footnote { font-size: .78rem; color: #999; text-align: center; margin-top: 14px; }
+
+    /* ════════════════════════════════
+       フロー
+    ════════════════════════════════ */
+    .flow-steps { max-width: 760px; display: flex; flex-direction: column; gap: 0; }
+    .flow-step  {
+      display: flex;
+      gap: 20px;
       position: relative;
     }
-    .flow-step:not(:last-child)::after {
-      content: '';
+    .flow-step:not(:last-child) .flow-line {
       position: absolute;
       left: 23px;
-      top: 52px;
+      top: 50px;
       width: 2px;
-      height: calc(100% - 12px);
-      background: linear-gradient(to bottom, var(--primary), var(--border));
+      height: calc(100% - 10px);
+      background: linear-gradient(to bottom, var(--c-highlight), #ddd);
     }
-    .flow-step-num {
-      width: 48px;
-      height: 48px;
+    .flow-circle {
+      width: 48px; height: 48px;
       border-radius: 50%;
-      background: var(--primary);
-      color: var(--white);
+      background: var(--c-highlight);
+      color: #fff;
       font-weight: 900;
       font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      position: relative;
       z-index: 1;
     }
-    .flow-step-content {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 24px;
-      flex: 1;
-    }
-    .flow-step-content h3 {
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-    .flow-step-content p {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-    }
-
-    /* ========== FAQ ========== */
-    .faq { background: var(--white); }
-    .faq-list { max-width: 800px; }
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .faq-q {
+    .flow-body {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: var(--r-md);
       padding: 20px 24px;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .flow-body h3 { font-size: 1rem; font-weight: 700; color: var(--c-primary); margin-bottom: 6px; }
+    .flow-body p  { font-size: .88rem; color: #666; line-height: 1.65; }
+
+    /* ════════════════════════════════
+       FAQ
+    ════════════════════════════════ */
+    .faq-list { max-width: 800px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { border: 1px solid #ddd; border-radius: var(--r-md); overflow: hidden; }
+    details summary {
+      padding: 18px 22px;
       font-weight: 700;
       cursor: pointer;
+      list-style: none;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: var(--bg);
+      gap: 12px;
+      background: var(--c-neutral);
+      user-select: none;
     }
-    .faq-q::after {
-      content: '＋';
-      font-size: 1.2rem;
-      color: var(--primary);
-    }
-    .faq-a {
-      padding: 0 24px 20px;
-      color: var(--text-sub);
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .faq-arrow { margin-left: auto; transition: transform .2s; color: var(--c-highlight); }
+    details[open] summary .faq-arrow { transform: rotate(180deg); }
+    .faq-ans { padding: 18px 22px; font-size: .92rem; color: #555; line-height: 1.75; background: #fff; }
 
-    /* ========== CTA SECTION ========== */
-    .cta-section {
-      background: linear-gradient(135deg, var(--accent) 0%, #ff8c35 100%);
-      color: var(--white);
+    /* ════════════════════════════════
+       CTA フッター前
+    ════════════════════════════════ */
+    .cta-block {
+      background: var(--c-highlight);
+      padding: 72px 20px;
       text-align: center;
-      padding: 80px 24px;
     }
-    .cta-section h2 {
+    .cta-block h2 {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       font-weight: 900;
-      margin-bottom: 16px;
+      color: #fff;
+      margin-bottom: 14px;
+      line-height: 1.4;
     }
-    .cta-section p {
-      font-size: 1rem;
-      opacity: 0.9;
-      margin-bottom: 36px;
-    }
-    .cta-btn-white {
-      display: inline-block;
-      background: var(--white);
-      color: var(--accent);
+    .cta-block p { color: rgba(255,255,255,.88); font-size: 1rem; margin-bottom: 36px; }
+    .btn-cta-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--c-highlight);
       font-size: 1.15rem;
       font-weight: 900;
       padding: 20px 56px;
-      border-radius: 6px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
-      transition: transform 0.2s;
+      border-radius: var(--r-md);
+      box-shadow: 0 6px 24px rgba(0,0,0,.15);
+      transition: transform .15s;
     }
-    .cta-btn-white:hover { transform: translateY(-2px); }
-    .cta-btn-white::after { content: ' ▶'; }
+    .btn-cta-white:hover { transform: translateY(-2px); }
 
-    /* ========== FOOTER ========== */
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
     footer {
-      background: #111;
-      color: rgba(255,255,255,0.6);
+      background: var(--c-primary);
+      color: rgba(255,255,255,.55);
       text-align: center;
-      padding: 32px 24px;
-      font-size: 0.85rem;
+      padding: 36px 20px;
+      font-size: .82rem;
+      line-height: 1.9;
     }
-    footer a { color: rgba(255,255,255,0.6); }
-    footer strong { color: rgba(255,255,255,0.9); }
+    footer strong { color: rgba(255,255,255,.9); }
+    footer a { color: rgba(255,255,255,.55); }
 
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      .hero-divider { display: none; }
-      .hero-numbers { gap: 24px; }
-      .header-inner { flex-wrap: wrap; }
-      .compare-table { font-size: 0.8rem; }
-      .compare-table th, .compare-table td { padding: 10px 12px; }
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 860px) {
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-right { border-left: none; border-top: 1px solid rgba(255,255,255,.12); }
+      .numbers-inner { flex-wrap: wrap; }
+      .num-block { min-width: 45%; border-right: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .header-tel { display: none; }
       .price-card { padding: 32px 24px; }
       .price-big { font-size: 3rem; }
+    }
+    @media (max-width: 560px) {
+      .hero-left { padding: 32px 0 0; }
+      .hero-title .num { font-size: 2.6rem; }
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .num-block { min-width: 100%; }
     }
   </style>
 </head>
 <body>
 
-<!-- ========== HEADER ========== -->
+<!-- TOP BAR -->
+<div class="top-bar">ラスワン監修 — 日本一コスパいい営業代行サービス「アノテコノテ」</div>
+
+<!-- ════ HEADER ════ -->
 <header>
   <div class="header-inner">
-    <div class="logo">
-      <span class="logo-main">アノテコノテ</span>
-      <span class="logo-sub">ラスワン監修の営業代行サービス</span>
+    <div class="logo-wrap">
+      <!-- SVG ロゴマーク -->
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="#1A1A2E"/>
+        <path d="M12 30 L18 14 L22 24 L26 18 L32 30" stroke="#E94560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="32" cy="15" r="4" fill="#F5A623"/>
+        <path d="M28 15 L32 11 L36 15" stroke="#F5A623" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-text">
+        <div class="logo-name">アノテコノテ</div>
+        <div class="logo-sub">ラスワン監修の営業代行サービス</div>
+      </div>
     </div>
-    <a href="#contact" class="header-cta">今すぐ無料相談する</a>
+    <div class="header-tel">
+      <span>無料相談受付中</span>
+      <strong>平日 10:00〜18:00</strong>
+    </div>
+    <a href="#contact" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1.13h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      今すぐ無料相談
+    </a>
   </div>
 </header>
 
-<!-- ========== HERO ========== -->
+<!-- ════ HERO ════ -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-badge">🏆 日本で一番コスパいい営業代行</div>
-    <h1>結果が出ない営業代行に<br><span>もう払わなくていい。</span></h1>
-    <p class="hero-sub">ラスワン監修の元15年以上の営業実績を持つチームが<br>
-    現場ベースでトーク設計。AIの実行力と分析力を乗せる。</p>
-
-    <div class="hero-numbers">
-      <div class="hero-num">
-        <div class="num">8,800<span>コール</span></div>
-        <div class="label">月間AIコール保証</div>
+  <div class="hero-appeal">
+    <p>月30万円で営業の手数を一気に増やす — AIコール &times; メール &times; SNS &times; フォーム　全部入り</p>
+  </div>
+  <div class="hero-body">
+    <!-- 左 -->
+    <div class="hero-left">
+      <div class="speech-bubble">
+        「結果が出ない営業代行に<br>もう払わなくていい。」
       </div>
-      <div class="hero-divider"></div>
-      <div class="hero-num">
-        <div class="num">3<span>人分</span></div>
-        <div class="label">人換算での接触量</div>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-num">
-        <div class="num">30<span>万円</span></div>
-        <div class="label">全部入り月額</div>
+      <h1 class="hero-title">
+        AIコール<br>
+        <em>月<span class="num">8,800</span>コール</em><br>保証
+      </h1>
+      <p class="hero-desc">
+        ラスワン監修の元、15年以上の営業実績を持つチームが<br>
+        現場ベースでトーク設計。<br>
+        現場で鍛え上げたトークツリー・KPI・改善ロジックに、<br>
+        AIの実行力と分析力を乗せる。
+      </p>
+      <div class="hero-cta-wrap">
+        <a href="#contact" class="btn-hero">
+          今すぐ無料相談する
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </a>
+        <span class="hero-note">完全無料・相談後の強引な営業なし</span>
       </div>
     </div>
-
-    <a href="#contact" class="hero-cta">今すぐ無料相談する</a>
-    <p class="hero-note">※完全無料・相談後のしつこい営業はありません</p>
+    <!-- 右 -->
+    <div class="hero-right">
+      <h3>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/>
+          <line x1="12" y1="3" x2="12" y2="1"/><line x1="12" y1="23" x2="12" y2="21"/>
+          <line x1="3" y1="12" x2="1" y2="12"/><line x1="23" y1="12" x2="21" y2="12"/>
+        </svg>
+        全施策 月30万円で全部入り
+      </h3>
+      <ul class="hero-list">
+        <li>
+          <span class="chk">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          AIコール（8,800コール保証）
+        </li>
+        <li>
+          <span class="chk">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          メール営業
+        </li>
+        <li>
+          <span class="chk">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          SNS営業
+        </li>
+        <li>
+          <span class="chk">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          問い合わせフォーム営業
+        </li>
+        <li>
+          <span class="chk">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          ラスワンによるアライアンス提案
+        </li>
+      </ul>
+      <!-- バッジ -->
+      <div class="badge-crown">
+        <div class="bc-top">認定</div>
+        <!-- 王冠SVG -->
+        <div style="display:flex;justify-content:center;margin:4px 0;">
+          <svg width="32" height="26" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="16,2 28,12 24,22 8,22 4,12" fill="#1A1A2E" opacity=".25"/>
+            <polygon points="16,0 30,11 25,24 7,24 2,11" fill="#1A1A2E"/>
+            <circle cx="16" cy="0" r="2.5" fill="#1A1A2E"/>
+            <circle cx="30" cy="11" r="2.5" fill="#1A1A2E"/>
+            <circle cx="2" cy="11" r="2.5" fill="#1A1A2E"/>
+          </svg>
+        </div>
+        <div class="bc-main">日本で一番<br>コスパいい営業代行</div>
+        <div class="stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1A1A2E"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1A1A2E"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1A1A2E"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ========== PROBLEM ========== -->
-<section class="problem">
-  <div class="container">
-    <div class="section-label">PROBLEM</div>
-    <h2 class="section-title">こんな「営業代行あるある」に<br>悩んでいませんか？</h2>
+<!-- ════ 数字帯 ════ -->
+<div class="numbers-bar">
+  <div class="numbers-inner">
+    <div class="num-block">
+      <div class="nb-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="nb-val">8,800<span>コール</span></div>
+      <div class="nb-label">月間AIコール保証</div>
+    </div>
+    <div class="num-block">
+      <div class="nb-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="nb-val">3<span>人分</span></div>
+      <div class="nb-label">人換算の接触量</div>
+    </div>
+    <div class="num-block">
+      <div class="nb-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div class="nb-val">30<span>万円</span></div>
+      <div class="nb-label">全部入り月額</div>
+    </div>
+    <div class="num-block">
+      <div class="nb-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="nb-val">15<span>年以上</span></div>
+      <div class="nb-label">ラスワン営業実績</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 課題 ════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">PROBLEM</div>
+      <h2 class="sec-title">こんな営業代行あるある、<br>心当たりはありませんか？</h2>
+    </div>
     <div class="problem-grid">
-      <div class="problem-card">
-        <h3>📞 アポが取れない</h3>
-        <p>月100コールで2〜3件のアポが相場。数が少なすぎて費用対効果が出ない。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1.13h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <h3>アポが全然取れない</h3>
+        </div>
+        <p>月100コール程度では数が少なすぎて費用対効果が出ない。担当者が疲弊するだけで終わる。</p>
       </div>
-      <div class="problem-card">
-        <h3>💰 費用だけかかる</h3>
-        <p>月50万〜100万円払っても成果ゼロ。「頑張っています」の報告だけが来る。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <h3>費用だけかさむ</h3>
+        </div>
+        <p>月50〜100万円払っても成果ゼロ。「頑張っています」の報告だけが届く毎月。</p>
       </div>
-      <div class="problem-card">
-        <h3>🗣️ トーク品質が低い</h3>
-        <p>現場を知らないスクリプトで電話するから相手にされない。ブランドを傷つける。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <h3>トーク品質が低い</h3>
+        </div>
+        <p>現場を知らないスクリプトで電話するから相手にされない。むしろブランドを傷つけるリスク。</p>
       </div>
-      <div class="problem-card">
-        <h3>📊 改善されない</h3>
-        <p>KPIの報告はあるが、何が悪くてどう改善するかの提案がない。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <h3>改善提案がない</h3>
+        </div>
+        <p>KPIの報告はあっても、何が悪くてどう直すかの提案がない。同じことを繰り返すだけ。</p>
       </div>
-      <div class="problem-card">
-        <h3>📬 メール・フォームが雑</h3>
-        <p>コピペ感丸出しの文章で送り続けるだけ。開封もされず迷惑メール認定される。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <h3>メール・フォームが雑</h3>
+        </div>
+        <p>コピペ感丸出しの文章で配信し続けるだけ。開封されず迷惑メール認定で逆効果になる。</p>
       </div>
-      <div class="problem-card">
-        <h3>🔗 施策がバラバラ</h3>
-        <p>コール・メール・SNS・フォームを別々の会社に頼んで管理コストが膨大になる。</p>
+      <div class="prob-card">
+        <div class="prob-card-head">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/>
+            <path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/>
+          </svg>
+          <h3>施策がバラバラ</h3>
+        </div>
+        <p>コール・メール・SNS・フォームを別々の会社に頼んで、管理コストと連携ミスが膨大になる。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== SERVICE ========== -->
-<section class="service">
-  <div class="container">
-    <div class="section-label">SOLUTION</div>
-    <h2 class="section-title">月30万円で、営業の手数を<br>一気に増やす</h2>
-    <p class="section-desc">AIコールを主軸に、メール・SNS・フォームまで一気通貫で動かします。全部入りだから管理コストゼロ。</p>
-
-    <div class="service-grid">
-      <div class="service-card main-service">
-        <span class="icon">📞</span>
+<!-- ════ サービス ════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">SOLUTION</div>
+      <h2 class="sec-title">月30万円で、営業の手数を<br>一気に増やす</h2>
+      <p class="sec-desc">AIコールを主軸に、メール・SNS・フォームまで一気通貫。管理は担当者1人に任せるだけ。</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card featured">
+        <div class="svc-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1.13h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
         <h3>AIコール<br>月8,800コール保証</h3>
-        <p>人換算で約3人分の接触量。現場で磨き込んだトークスクリプトをAIに搭載し、圧倒的なアプローチ数を実現。</p>
+        <p>人3人分の接触量。現場で磨いたトークをAIに搭載し、圧倒的なアプローチ数を実現。</p>
       </div>
-      <div class="service-card">
-        <span class="icon">📧</span>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
         <h3>メール営業</h3>
-        <p>開封率・返信率を最大化するパーソナライズメールを自動配信。ターゲットに刺さる文章設計。</p>
+        <p>開封率・返信率を最大化するパーソナライズメールを自動配信。</p>
       </div>
-      <div class="service-card">
-        <span class="icon">📱</span>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+          </svg>
+        </div>
         <h3>SNS営業</h3>
-        <p>X・Instagram・LinkedInなどSNSを活用したアプローチで、ターゲット層へのリーチを拡大。</p>
+        <p>X・Instagram・LinkedInを活用したアプローチでリーチを拡大。</p>
       </div>
-      <div class="service-card">
-        <span class="icon">📋</span>
-        <h3>問い合わせフォーム営業</h3>
-        <p>企業サイトの問い合わせフォームへの自動送信。コールが繋がらない相手にもアプローチ。</p>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3>フォーム営業</h3>
+        <p>企業サイトの問い合わせフォームへ自動送信。コールが繋がらない先にも届く。</p>
       </div>
-      <div class="service-card">
-        <span class="icon">🤝</span>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
         <h3>ラスワンによる<br>アライアンス提案</h3>
-        <p>ラスワン代表・清水望のネットワークを活用したパートナーシップ・業務提携の提案も対応。</p>
+        <p>清水望のネットワークを活用したパートナーシップ提案も対応。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== WHY ========== -->
-<section class="why">
-  <div class="container">
-    <div class="section-label">WHY</div>
-    <h2 class="section-title">なぜアノテコノテは<br>結果が出るのか</h2>
+<!-- ════ 強み ════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">WHY</div>
+      <h2 class="sec-title">なぜアノテコノテは結果が出るのか</h2>
+    </div>
     <div class="why-grid">
       <div class="why-card">
         <div class="why-num">01</div>
-        <div class="why-content">
+        <div>
           <h3>現場15年以上の実績者が設計</h3>
-          <p>ラスワン（東証グロース上場 ラストワンマイル創業社長）監修のもと、実際の営業現場で検証されたトークツリーとKPIロジックを使用。机上の空論ではない、結果を出す設計。</p>
+          <p>東証グロース上場・ラストワンマイル創業社長のラスワン（清水望）監修。机上の空論でなく、実際の営業現場で検証したトークツリーとKPIロジックを使用。</p>
         </div>
       </div>
       <div class="why-card">
         <div class="why-num">02</div>
-        <div class="why-content">
-          <h3>AIで接触数を人の2倍以上に</h3>
-          <p>人間では限界があるアプローチ数をAIで突破。月8,800コールは人3人分相当。疲れない・ブレない・学習するAIが継続的に改善しながら動き続けます。</p>
+        <div>
+          <h3>AIで接触数を人の3倍に</h3>
+          <p>月8,800コールは人3人分相当。疲れない・ブレない・学習するAIが継続改善しながら動き続けます。</p>
         </div>
       </div>
       <div class="why-card">
         <div class="why-num">03</div>
-        <div class="why-content">
+        <div>
           <h3>全施策を一気通貫で管理</h3>
-          <p>コール・メール・SNS・フォームを1社で完結。担当者1人に相談すれば全施策が動くため、管理コストと連携ミスがゼロになります。</p>
+          <p>コール・メール・SNS・フォームを1社完結。担当者1人に相談すれば全施策が動き、管理コストがゼロになります。</p>
         </div>
       </div>
       <div class="why-card">
         <div class="why-num">04</div>
-        <div class="why-content">
+        <div>
           <h3>データドリブンで継続改善</h3>
-          <p>毎週のKPIレポートと改善提案。「何が効いているか」「どこを直すか」を数字で可視化し、PDCAを高速で回します。</p>
+          <p>毎週のKPIレポートと改善提案。何が効いているか、どこを直すかを数字で可視化し、PDCAを高速回転させます。</p>
         </div>
       </div>
       <div class="why-card">
         <div class="why-num">05</div>
-        <div class="why-content">
-          <h3>月30万円で全部入り</h3>
-          <p>通常の営業代行は1施策50〜100万円。アノテコノテはコール・メール・SNS・フォームすべて込みで月30万円。業界最高コスパを実現しています。</p>
+        <div>
+          <h3>月30万円で業界最高コスパ</h3>
+          <p>通常の営業代行は1施策50〜100万円。アノテコノテはコール・メール・SNS・フォームすべて込みで月30万円。</p>
         </div>
       </div>
       <div class="why-card">
         <div class="why-num">06</div>
-        <div class="why-content">
-          <h3>最短1〜2日で配信スタート</h3>
-          <p>契約後のセットアップが速い。ターゲットリストと商材情報を共有いただければ最短翌日から営業活動を開始できます。</p>
+        <div>
+          <h3>最短翌日から稼働開始</h3>
+          <p>リストと商材情報を共有いただければ最短1〜2営業日でセットアップ完了。スピードが違います。</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== COMPARISON ========== -->
-<section class="comparison">
-  <div class="container">
-    <div class="section-label">COMPARISON</div>
-    <h2 class="section-title">他社との比較</h2>
-    <div style="overflow-x:auto;">
-      <table class="compare-table">
+<!-- ════ 比較表 ════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">COMPARISON</div>
+      <h2 class="sec-title">他社との徹底比較</h2>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
         <thead>
           <tr>
             <th>比較項目</th>
-            <th class="highlight">アノテコノテ</th>
+            <th class="hl">アノテコノテ</th>
             <th>一般的な営業代行</th>
             <th>自社採用</th>
           </tr>
@@ -763,49 +996,49 @@
         <tbody>
           <tr>
             <td>月額コスト</td>
-            <td class="highlight">30万円（全部入り）</td>
+            <td class="good">30万円（全部入り）</td>
             <td class="bad">50〜150万円</td>
             <td class="bad">人件費80〜120万円+</td>
           </tr>
           <tr>
             <td>月間コール数</td>
-            <td class="highlight">8,800コール保証</td>
+            <td class="good">8,800コール保証</td>
             <td class="bad">200〜500件程度</td>
             <td class="bad">300〜500件/人</td>
           </tr>
           <tr>
             <td>メール営業</td>
-            <td class="highlight">✓ 込み</td>
+            <td class="good">込み</td>
             <td class="bad">別途費用</td>
             <td class="bad">工数要</td>
           </tr>
           <tr>
             <td>SNS営業</td>
-            <td class="highlight">✓ 込み</td>
+            <td class="good">込み</td>
             <td class="bad">別途費用</td>
             <td class="bad">工数要</td>
           </tr>
           <tr>
             <td>フォーム営業</td>
-            <td class="highlight">✓ 込み</td>
+            <td class="good">込み</td>
             <td class="bad">別途費用</td>
             <td class="bad">工数要</td>
           </tr>
           <tr>
             <td>トーク設計</td>
-            <td class="highlight">15年現場実績ベース</td>
+            <td class="good">15年現場実績ベース</td>
             <td>独自マニュアル</td>
             <td>要育成</td>
           </tr>
           <tr>
-            <td>KPI改善提案</td>
-            <td class="highlight">毎週レポート＋提案</td>
+            <td>改善提案</td>
+            <td class="good">毎週レポート+提案</td>
             <td>月次報告のみ</td>
             <td>—</td>
           </tr>
           <tr>
             <td>開始スピード</td>
-            <td class="highlight">最短翌日〜</td>
+            <td class="good">最短翌日から</td>
             <td>1〜2ヶ月</td>
             <td>3〜6ヶ月</td>
           </tr>
@@ -815,127 +1048,214 @@
   </div>
 </section>
 
-<!-- ========== PRICE ========== -->
-<section class="price" id="price">
-  <div class="container">
-    <div class="section-label">PRICE</div>
-    <h2 class="section-title">シンプルな料金体系</h2>
-    <p class="section-desc">初期費用なし。月30万円で全施策が動きます。</p>
-
+<!-- ════ 価格 ════ -->
+<section class="price-section" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">PRICE</div>
+      <h2 class="sec-title">シンプルな料金体系</h2>
+      <p class="sec-desc">初期費用なし。月30万円で全施策が動き出します。</p>
+    </div>
     <div class="price-card">
-      <div class="price-amount">月額</div>
+      <div class="price-card-head">
+        <span class="p-label">月額（税別）</span>
+      </div>
       <div class="price-big">30<span>万円</span></div>
-      <div class="price-period">（税別）/ すべて込み</div>
-      <ul class="price-includes">
-        <li>AIコール 月8,800コール保証</li>
-        <li>メール営業（件数無制限）</li>
-        <li>SNS営業</li>
-        <li>問い合わせフォーム営業</li>
-        <li>ラスワンによるアライアンス提案</li>
-        <li>毎週KPIレポート＋改善提案</li>
-        <li>専任担当者によるサポート</li>
-        <li>トークスクリプト設計・最適化</li>
+      <div class="price-period">全部入り / 最低契約3ヶ月 / 初期費用なし</div>
+      <ul class="price-list">
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          AIコール 月8,800コール保証
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          メール営業（件数無制限）
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          SNS営業
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          問い合わせフォーム営業
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          ラスワンによるアライアンス提案
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          毎週KPIレポート + 改善提案
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          専任担当者によるサポート
+        </li>
+        <li>
+          <span class="p-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          トークスクリプト設計 + 継続最適化
+        </li>
       </ul>
-      <a href="#contact" class="price-cta">今すぐ無料相談する</a>
-      <p class="price-note">※初期費用なし　※最低契約期間3ヶ月　※ターゲットリストは別途ご用意ください</p>
+      <a href="https://timerex.net/s/bestgrp0604_bb61/dae72215/" target="_blank" class="btn-price">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1.13h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l1.95-1.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        今すぐ無料相談する
+      </a>
+      <p class="price-footnote">ターゲットリストは別途ご用意ください。相談は30分・完全無料。</p>
     </div>
   </div>
 </section>
 
-<!-- ========== FLOW ========== -->
-<section class="flow">
-  <div class="container">
-    <div class="section-label">FLOW</div>
-    <h2 class="section-title">ご依頼の流れ</h2>
+<!-- ════ フロー ════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FLOW</div>
+      <h2 class="sec-title">ご依頼の流れ</h2>
+    </div>
     <div class="flow-steps">
       <div class="flow-step">
-        <div class="flow-step-num">1</div>
-        <div class="flow-step-content">
-          <h3>無料相談（30分）</h3>
-          <p>貴社の課題・ターゲット・商材をヒアリングします。オンラインで完結。相談後のしつこい営業はありません。</p>
+        <div class="flow-circle">1</div>
+        <div class="flow-line"></div>
+        <div class="flow-body">
+          <h3>無料相談（30分・オンライン）</h3>
+          <p>課題・ターゲット・商材をヒアリングします。強引な営業は一切しません。</p>
         </div>
       </div>
       <div class="flow-step">
-        <div class="flow-step-num">2</div>
-        <div class="flow-step-content">
+        <div class="flow-circle">2</div>
+        <div class="flow-line"></div>
+        <div class="flow-body">
           <h3>戦略設計・ご提案</h3>
-          <p>ヒアリング内容をもとに、最適な営業施策・トークスクリプト・KPI目標をご提案します。</p>
+          <p>ヒアリングをもとに最適な営業施策・トークスクリプト・KPI目標をご提案します。</p>
         </div>
       </div>
       <div class="flow-step">
-        <div class="flow-step-num">3</div>
-        <div class="flow-step-content">
+        <div class="flow-circle">3</div>
+        <div class="flow-line"></div>
+        <div class="flow-body">
           <h3>契約・セットアップ</h3>
-          <p>ご契約後、ターゲットリストと商材情報をご共有いただきます。最短1〜2営業日でセットアップ完了。</p>
+          <p>ターゲットリストと商材情報をご共有いただければ、最短1〜2営業日でセットアップ完了。</p>
         </div>
       </div>
       <div class="flow-step">
-        <div class="flow-step-num">4</div>
-        <div class="flow-step-content">
+        <div class="flow-circle">4</div>
+        <div class="flow-line"></div>
+        <div class="flow-body">
           <h3>営業活動スタート</h3>
-          <p>AIコール・メール・SNS・フォームが一斉稼働。毎週KPIレポートとともに改善提案をお届けします。</p>
+          <p>AIコール・メール・SNS・フォームが一斉稼働。毎週KPIレポートと改善提案をお届けします。</p>
         </div>
       </div>
       <div class="flow-step">
-        <div class="flow-step-num">5</div>
-        <div class="flow-step-content">
+        <div class="flow-circle">5</div>
+        <div class="flow-body" style="margin-bottom:0">
           <h3>PDCA・成果拡大</h3>
-          <p>データを見ながらトーク・ターゲット・施策を継続改善。成果が出始めたら量を増やして収益拡大へ。</p>
+          <p>データを見ながらトーク・ターゲット・施策を継続改善。成果が出たら量を増やして収益拡大へ。</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FAQ ========== -->
-<section class="faq">
-  <div class="container">
-    <div class="section-label">FAQ</div>
-    <h2 class="section-title">よくある質問</h2>
+<!-- ════ FAQ ════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FAQ</div>
+      <h2 class="sec-title">よくある質問</h2>
+    </div>
     <div class="faq-list">
       <div class="faq-item">
-        <div class="faq-q">ターゲットリストは自社で用意する必要がありますか？</div>
-        <div class="faq-a">はい、基本的にはご用意いただいております。ただし別途リスト購入のご支援も可能です。お気軽にご相談ください。</div>
+        <details>
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            ターゲットリストは自社で用意する必要がありますか？
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="faq-ans">基本的にはご用意いただいております。別途リスト購入のご支援も可能ですので、お気軽にご相談ください。</div>
+        </details>
       </div>
       <div class="faq-item">
-        <div class="faq-q">契約期間の縛りはありますか？</div>
-        <div class="faq-a">最低契約期間は3ヶ月となっております。営業活動は結果が出るまでに一定の期間が必要なため、最低3ヶ月でのPDCAを推奨しております。</div>
+        <details>
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            契約期間の縛りはありますか？
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="faq-ans">最低契約期間は3ヶ月です。営業活動は結果が出るまで一定の期間が必要なため、3ヶ月でのPDCAを推奨しています。</div>
+        </details>
       </div>
       <div class="faq-item">
-        <div class="faq-q">どんな業種・商材でも対応できますか？</div>
-        <div class="faq-a">BtoB商材全般に対応しています。SaaS・不動産・HR・金融・製造業など幅広い実績があります。まずはご相談ください。</div>
+        <details>
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            どんな業種・商材でも対応できますか？
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="faq-ans">BtoB商材全般に対応しています。SaaS・不動産・HR・金融・製造業など幅広い実績があります。まずはご相談ください。</div>
+        </details>
       </div>
       <div class="faq-item">
-        <div class="faq-q">AIコールとは具体的にどのようなものですか？</div>
-        <div class="faq-a">AIが自動で架電し、現場実績ベースのトークスクリプトで対話します。アポ取得基準に達した場合は担当者にバトンタッチするハイブリッド型です。</div>
+        <details>
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            AIコールとは具体的にどのようなものですか？
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="faq-ans">AIが自動で架電し、現場実績ベースのトークスクリプトで対話します。アポ取得基準に達した場合は担当者にバトンタッチするハイブリッド型です。</div>
+        </details>
       </div>
       <div class="faq-item">
-        <div class="faq-q">個人情報・法令への対応は？</div>
-        <div class="faq-a">特定商取引法・特定電子メール法等の法令に準拠した運用を行っております。オプトアウト対応も完備しています。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">効果が出るまでどのくらいかかりますか？</div>
-        <div class="faq-a">商材・業界にもよりますが、アポ獲得は開始1〜2週間以内に出始めるケースが多いです。成約まで含めると平均1〜2ヶ月を目安にしていただいております。</div>
+        <details>
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            効果が出るまでどのくらいかかりますか？
+            <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="faq-ans">商材・業界にもよりますが、アポ獲得は開始1〜2週間以内に出始めるケースが多いです。成約まで含めると平均1〜2ヶ月を目安としています。</div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== CTA SECTION ========== -->
-<section class="cta-section" id="contact">
-  <div class="container">
+<!-- ════ CTA ════ -->
+<section class="cta-block" id="contact">
+  <div class="wrap">
     <h2>まずは無料相談から。<br>月30万円で営業の手数を一気に増やす。</h2>
-    <p>相談は30分・完全無料。お気軽にご連絡ください。</p>
-    <a href="https://timerex.net/s/bestgrp0604_bb61/dae72215/" target="_blank" class="cta-btn-white">今すぐ無料相談する</a>
-    <p style="margin-top:20px; font-size:0.85rem; opacity:0.8;">平日10:00〜18:00 受付　※相談後のしつこい営業はしません</p>
+    <p>相談は30分・完全無料。強引な営業は一切しません。</p>
+    <a href="https://timerex.net/s/bestgrp0604_bb61/dae72215/" target="_blank" class="btn-cta-white">
+      今すぐ無料相談する
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </a>
+    <p style="margin-top:20px; font-size:.82rem; opacity:.75;">平日 10:00〜18:00 受付</p>
   </div>
 </section>
 
-<!-- ========== FOOTER ========== -->
+<!-- ════ FOOTER ════ -->
 <footer>
-  <p><strong>アノテコノテ</strong>｜ラスワン監修の営業代行サービス</p>
-  <p style="margin-top:8px;">運営: 株式会社ZETTAI　|　<a href="mailto:nozomu.shimizu@zettai.co.jp">お問い合わせ</a></p>
-  <p style="margin-top:8px;">© 2026 ZETTAI Inc. All rights reserved.</p>
+  <strong>アノテコノテ</strong> — ラスワン監修の営業代行サービス<br>
+  運営: 株式会社ZETTAI &nbsp;|&nbsp; <a href="mailto:nozomu.shimizu@zettai.co.jp">お問い合わせ</a><br>
+  &copy; 2026 ZETTAI Inc. All rights reserved.
 </footer>
 
 </body>
